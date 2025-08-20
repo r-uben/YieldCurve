@@ -60,7 +60,9 @@ data/
 ```
 
 ### Wide Format (CSV)
+
 Traditional format with dates as rows and maturities as columns:
+
 ```
 Date        | 1Y    | 2Y    | 3Y    | ... | 30Y
 ------------|-------|-------|-------|-----|------
@@ -68,7 +70,9 @@ Date        | 1Y    | 2Y    | 3Y    | ... | 30Y
 ```
 
 ### Long Format (DuckDB)
+
 Modern tidy format optimized for analysis:
+
 ```sql
 date       | maturity | maturity_value | maturity_unit | yield
 -----------|----------|----------------|---------------|-------
@@ -131,16 +135,19 @@ wide = conn.execute("SELECT * FROM yields_wide").df()
 Set up automated weekly updates (Fridays at 6:00 PM):
 
 ### macOS (Recommended)
+
 ```bash
 ./scripts/setup_launchd.sh
 ```
 
 ### Linux/macOS Alternative
+
 ```bash
 ./scripts/setup_cron.sh
 ```
 
 ### Manual Update
+
 ```bash
 ./scripts/auto_update.sh
 ```
@@ -158,6 +165,7 @@ The pipeline features beautiful terminal output with:
 - **Decorative Elements**: Seasonal visual symbols
 
 Example output:
+
 ```
 ～～～～～～～～～～～～～～～～～～～～～～～～～～～～～～
         US Treasury Yield Curve Pipeline
@@ -196,20 +204,24 @@ YieldCurve/
 ## 🔍 Key Components
 
 ### YieldCurveScraper
+
 Downloads CSV data from the Federal Reserve website with progress tracking.
 
 ### YieldCurveCleaner
+
 - Cleans raw data (handles missing values, interpolation)
 - Extracts key maturities (1M, 3M, 6M, 1Y, 2Y, 3Y, 5Y, 7Y, 10Y, 20Y, 30Y)
 - Calculates yield spreads
 
 ### YieldCurveStorage
+
 - Manages versioning system
 - Converts between wide and long formats
 - Maintains DuckDB database
 - Handles automatic cleanup of old versions
 
 ### AestheticOutput
+
 Beautiful terminal output with progress bars and decorative elements.
 
 ## 📈 Data Details
@@ -223,11 +235,13 @@ Beautiful terminal output with progress bars and decorative elements.
 ## 🛠️ Development
 
 ### Requirements
+
 - Python 3.9+
 - Poetry for dependency management
 - ~100MB disk space for data storage
 
 ### Dependencies
+
 - `pandas`: Data manipulation
 - `numpy`: Numerical operations
 - `requests`: HTTP requests
@@ -293,7 +307,3 @@ WHERE maturity IN ('2Y', '10Y', '30Y')
 GROUP BY YEAR(date), maturity
 ORDER BY year DESC, maturity_value;
 ```
-
----
-
-*Built with Zen aesthetics and ❤️ for clean data*
