@@ -278,7 +278,7 @@ SOFTWARE.
 **Rubén Fernández-Fuertes**
 
 - Email: fernandezfuertesruben@gmail.com
-- GitHub: [@your-github-username](https://github.com/your-github-username)
+- GitHub: [@](https://github.com/your-github-username)r-uben
 
 ## 📊 Sample Queries
 
